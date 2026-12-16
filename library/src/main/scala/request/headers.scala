@@ -21,13 +21,13 @@ object DateFormatting {
     allCatch.opt(new SimpleDateFormat(fmt, Locale.US).parse(value))
 
   /** Preferred HTTP date format Sun, 06 Nov 1994 08:49:37 GMT */
-  def RFC1123: String => Option[Date] = parseAs("EEE, dd MMM yyyy HH:mm:ss z") _
+  def RFC1123: String => Option[Date] = parseAs("EEE, dd MMM yyyy HH:mm:ss z")
 
   /** Sunday, 06-Nov-94 08:49:37 GMT */
-  def RFC1036: String => Option[Date] = parseAs("EEEEEE, dd-MMM-yy HH:mm:ss z") _
+  def RFC1036: String => Option[Date] = parseAs("EEEEEE, dd-MMM-yy HH:mm:ss z")
 
   /** Sun Nov  6 08:49:37 1994 */
-  def ANSICTime: String => Option[Date] = parseAs("EEE MMM  d HH:mm:ss yyyy") _
+  def ANSICTime: String => Option[Date] = parseAs("EEE MMM  d HH:mm:ss yyyy")
 
   /** @return various date coersion formats falling back on None value */
   def parseDate(raw: String): Option[Date] = RFC1123(raw) orElse RFC1036(raw) orElse ANSICTime(raw)

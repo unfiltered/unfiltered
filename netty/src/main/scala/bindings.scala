@@ -120,12 +120,12 @@ case class ReceivedMessage(request: NettyHttpRequest, context: ChannelHandlerCon
   /** @return a new Netty FullHttpResponse bound to an Unfiltered HttpResponse */
   lazy val defaultResponse: ResponseFunction[DefaultFullHttpResponse] => DefaultFullHttpResponse = response(
     new DefaultFullHttpResponse(HttpVersion.HTTP_1_1, HttpResponseStatus.OK)
-  ) _
+  )
 
   /** @return a new partial Netty HttpResponse bound to an Unfiltered HttpResponse. */
   lazy val partialResponse: ResponseFunction[DefaultHttpResponse] => DefaultHttpResponse = response(
     new DefaultHttpResponse(HttpVersion.HTTP_1_1, HttpResponseStatus.OK)
-  ) _
+  )
 
   /** @return a ChannelFutureListener which releases the NettyHttpRequest of this message */
   lazy val releaser: ChannelFutureListener =

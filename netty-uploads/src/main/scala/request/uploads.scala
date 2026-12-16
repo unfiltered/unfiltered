@@ -80,7 +80,7 @@ object MultiPartParams {
       def extractFile(name: String): Seq[StreamedFileWrapper] = {
         files.withFilter(_.getName == name).map(new StreamedFileWrapper(_))
       }
-      MultipartData(extractParam _, extractFile _)
+      MultipartData(extractParam, extractFile)
     }
   }
 
@@ -111,7 +111,7 @@ object MultiPartParams {
       def extractFile(name: String): Seq[StreamedFileWrapper] = {
         files.withFilter(_.getName == name).map(new MemoryFileWrapper(_))
       }
-      MultipartData(extractParam _, extractFile _)
+      MultipartData(extractParam, extractFile)
     }
   }
 }
@@ -149,7 +149,7 @@ class StreamedFileWrapper(item: FileUpload) extends AbstractStreamedFile with Fi
   }
 
   def stream[T]: (InputStream => T) => T =
-    MultiPartParams.Streamed.withStreamedFile[T](bstm) _
+    MultiPartParams.Streamed.withStreamedFile[T](bstm)
   val name = item.getFilename
   val contentType = item.getContentType
 }

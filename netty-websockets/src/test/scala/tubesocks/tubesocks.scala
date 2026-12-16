@@ -57,8 +57,8 @@ object Sock {
   /** URI factory for returning a websocket
    *  @param str string uri
    *  @return a function that takes a Handler and returns a Socket */
-  def uri(str: String) =
-    apply(new URI(if (str.startsWith("ws")) str else s"ws://${str}")) _
+  def uri(str: String): Handler => Socket =
+    apply(new URI(if (str.startsWith("ws")) str else s"ws://${str}"))
 
   /** Default client-configured Socket
    *  @param uri websocket endpoint

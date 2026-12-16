@@ -26,7 +26,10 @@ object Common {
     scalacOptions ++= {
       scalaBinaryVersion.value match {
         case "3" =>
-          Seq("-Wconf:msg=it should not be used as infix operator:error")
+          Seq(
+            "-Wconf:msg=it should not be used as infix operator:error",
+            "-Wconf:msg=eta-expansion is unnecessary:error",
+          )
         case _ =>
           Nil
       }

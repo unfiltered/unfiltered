@@ -8,7 +8,7 @@ import scala.util.matching.Regex
 private[request] object CookieValueParser extends (Iterator[String] => Map[String, Option[Cookie]]) {
   def apply(values: Iterator[String]): Map[String, Option[Cookie]] = {
     val vs = values.toList
-    vs.flatMap(FromCookies.apply _)
+    vs.flatMap(FromCookies.apply)
       .foldLeft(Map.empty[String, Option[Cookie]])((m, c) => m + (c.name -> Some(c)))
       .withDefaultValue(None)
   }
