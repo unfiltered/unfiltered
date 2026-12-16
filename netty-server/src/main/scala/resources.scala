@@ -85,15 +85,15 @@ case class Resources(base: java.net.URL, cacheSeconds: Int = 60, passOnFail: Boo
 
   // Returning Pass here will send the request upstream, otherwise
   // this method handles the request itself
-  def passOr[T <: HttpResponse](rf: => ResponseFunction[HttpResponse])(req: HttpRequest[ReceivedMessage]) =
+  def passOr[T <: HttpResponse](rf: => ResponseFunction[HttpResponse])(req: HttpRequest[ReceivedMessage]): Any =
     if (passOnFail) Pass
     else req.underlying.respond(rf)
 
-  def forbid = passOr(Forbidden) _
+  def forbid: HttpRequest[ReceivedMessage] => Any = passOr(Forbidden)
 
-  def notFound = passOr(NotFound) _
+  def notFound: HttpRequest[ReceivedMessage] => Any = passOr(NotFound)
 
-  def badRequest = passOr(BadRequest ~> PlainTextContent) _
+  def badRequest: HttpRequest[ReceivedMessage] => Any = passOr(BadRequest ~> PlainTextContent)
 
   def intent: Plan.Intent = {
     case Retrieval(Path(path)) & req =>

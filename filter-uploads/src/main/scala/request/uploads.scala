@@ -59,7 +59,7 @@ class StreamedFileWrapper(fstm: FileItemStream) extends AbstractStreamedFile wit
   }
 
   def stream[T]: (java.io.InputStream => T) => T =
-    MultiPartParams.Streamed.withStreamedFile[T](fstm) _
+    MultiPartParams.Streamed.withStreamedFile[T](fstm)
   val name = fstm.getName
   val contentType = fstm.getContentType
 }

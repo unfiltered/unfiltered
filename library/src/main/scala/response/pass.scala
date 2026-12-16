@@ -8,7 +8,7 @@ object Pass extends ResponseFunction[Any] {
   /** Promote given intent to one defined for all requests. Returns
     * Pass where given intent is not defined. */
   def lift[A, B >: RF](intent: PartialFunction[A, B]): PartialFunction[A, B] =
-    onPass(intent, Function.const(Pass) _)
+    onPass(intent, Function.const(Pass))
 
   /**
    * Similar to PartialFunction#orElse, but is Pass-aware. If intent
