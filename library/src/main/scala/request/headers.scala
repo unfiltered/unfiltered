@@ -123,7 +123,7 @@ private[request] object ConnegValueParser extends (Iterator[String] => List[Stri
     def parse: String => scala.List[Conneg] = { raw =>
       raw.split(",").map(Conneg(_)).toList
     }
-    values.toList.flatMap(parse).sortBy(_.qualifier)(implicitly[Ordering[Double]].reverse).map(_.value)
+    values.toList.flatMap(parse).sortBy(_.qualifier)(using implicitly[Ordering[Double]].reverse).map(_.value)
   }
 }
 
