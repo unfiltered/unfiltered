@@ -20,7 +20,7 @@ object JsonBodySpec extends Specification with unfiltered.specs2.jetty.Served {
 
   "JsonBody should" should {
     "produce a json parsed representation of the body with accept application/json header" in {
-      val resp = http(req(host) <:< Map("Accept" -> "application/json") POST "[4,2]").as_string
+      val resp = http((req(host) <:< Map("Accept" -> "application/json")).POST("[4,2]")).as_string
       resp must_== "array of 2"
     }
     "produce a json parsed representation of the body without accept application/json header" in {
@@ -32,7 +32,7 @@ object JsonBodySpec extends Specification with unfiltered.specs2.jetty.Served {
       resp must_== "expected json array of 2"
     }
     "not produce a json parse representation of a request body when there is no body" in {
-      val resp = http(req(host) <:< Map("Accept" -> "application/json") POST "").as_string
+      val resp = http((req(host) <:< Map("Accept" -> "application/json")).POST("")).as_string
       resp must_== "expected json array of 2"
     }
   }

@@ -27,10 +27,10 @@ trait CookiesSpec extends Specification with unfiltered.specs2.Hosted {
       ResponseString("foo who?")
 
     case POST(UFPath("/save") & Params(p)) =>
-      SetCookies(Cookie("foo", p("foo")(0))) andThen Redirect("/")
+      SetCookies(Cookie("foo", p("foo")(0))).andThen(Redirect("/"))
 
     case UFPath("/clear") =>
-      SetCookies.discarding("foo") andThen Redirect("/")
+      SetCookies.discarding("foo").andThen(Redirect("/"))
 
     case UFPath("/multi") & Cookies(cs) if cs("foo").isDefined && cs("baz").isDefined =>
       ResponseString(s"foo ${cs("foo").map(_.value).getOrElse("?")} baz ${cs("baz").map(_.value).getOrElse("?")}!")
@@ -39,10 +39,10 @@ trait CookiesSpec extends Specification with unfiltered.specs2.Hosted {
       ResponseString("who and the what now?")
 
     case POST(UFPath("/save_multi") & Params(p)) =>
-      SetCookies(Cookie("foo", p("foo")(0)), Cookie("baz", p("baz")(0))) andThen Redirect("/multi")
+      SetCookies(Cookie("foo", p("foo")(0)), Cookie("baz", p("baz")(0))).andThen(Redirect("/multi"))
 
     case UFPath("/clear_multi") & Params(p) =>
-      SetCookies.discarding("foo", "baz") andThen Redirect("/")
+      SetCookies.discarding("foo", "baz").andThen(Redirect("/"))
   }
 
   "Cookies" should {

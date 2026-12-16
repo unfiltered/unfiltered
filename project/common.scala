@@ -23,6 +23,14 @@ object Common {
     scalaVersion := Scala213,
     scalacOptions ++=
       Seq("-encoding", "utf8", "-deprecation", "-unchecked", "-feature"),
+    scalacOptions ++= {
+      scalaBinaryVersion.value match {
+        case "3" =>
+          Seq("-Wconf:msg=it should not be used as infix operator:error")
+        case _ =>
+          Nil
+      }
+    },
     scalacOptions ++= PartialFunction
       .condOpt(CrossVersion.partialVersion(scalaVersion.value)) { case Some((2, _)) =>
         Seq(

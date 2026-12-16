@@ -36,7 +36,7 @@ object Required {
 class FallibleImplicit[T] {
   import unfiltered.directives.Directives._
   def named[E](name: String)(implicit to: Interpreter[Seq[String], Option[T], E]): Directive[Any, E, Option[T]] =
-    to named name
+    to.named(name)
 }
 
 class RequiredImplicit[T] {
@@ -44,5 +44,5 @@ class RequiredImplicit[T] {
   def named[E](
     name: String
   )(implicit to: Interpreter[Seq[String], Option[T], E], req: Interpreter[Option[T], T, E]): Directive[Any, E, T] =
-    (to ~> req) named name
+    (to ~> req).named(name)
 }
