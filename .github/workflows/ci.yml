@@ -35,3 +35,19 @@ jobs:
       run: sbt -v --server "+ testFull" "+ publishLocal"
     - shell: bash
       run: rm -rf "$HOME/.ivy2/local" || true
+  latest:
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/setup-java@v6.3.0
+      with:
+        java-version: 25
+        distribution: zulu
+    - uses: actions/checkout@v7.0.1
+    - uses: sbt/setup-sbt@v1.5.16
+    - run: sbt
+           -v
+           --server
+           "++ 3.10.1!"
+           testFull
+           publishLocal

@@ -77,7 +77,7 @@ class Directive[-T, +R, +A](run: HttpRequest[T] => Result[R, A]) extends (HttpRe
   def and[TT <: T, E, B, RF](
     other: => Directive[TT, JoiningResponseFunction[E, RF], B]
   )(implicit ev: R <:< JoiningResponseFunction[E, RF]): FilterDirective[TT, JoiningResponseFunction[E, RF], (A, B)] = {
-    val runner = (req: HttpRequest[TT]) => this(req) and other(req)
+    val runner = (req: HttpRequest[TT]) => this(req).and(other(req))
     // A `filter` implementation is required for pattern matching, which we
     // use to extract joined successes. This is a no-op filter; an improved
     // response joining system would make `toResponseFunction` available
@@ -90,7 +90,7 @@ class Directive[-T, +R, +A](run: HttpRequest[T] => Result[R, A]) extends (HttpRe
 
   def &[TT <: T, E, B, RF](other: => Directive[TT, JoiningResponseFunction[E, RF], B])(implicit
     ev: R <:< JoiningResponseFunction[E, RF]
-  ) = this and other
+  ) = this.and(other)
 
   def fail: Directive.Fail[T, R, A] = new Directive.Fail[T, R, A] {
     def map[B](f: R => B) =
