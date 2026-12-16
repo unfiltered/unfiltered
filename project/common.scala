@@ -29,6 +29,7 @@ object Common {
           Seq(
             "-Wconf:msg=it should not be used as infix operator:error",
             "-Wconf:msg=eta-expansion is unnecessary:error",
+            "-Wconf:msg=Implicit parameters should be provided with a:error",
           )
         case _ =>
           Nil

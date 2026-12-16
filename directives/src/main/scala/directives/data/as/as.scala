@@ -44,5 +44,5 @@ class RequiredImplicit[T] {
   def named[E](
     name: String
   )(implicit to: Interpreter[Seq[String], Option[T], E], req: Interpreter[Option[T], T, E]): Directive[Any, E, T] =
-    (to ~> req).named(name)
+    to.~>(using req).named(name)
 }
