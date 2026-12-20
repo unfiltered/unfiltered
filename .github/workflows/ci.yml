@@ -28,7 +28,7 @@ jobs:
     - run: gh actions-lock --verify
       env:
         GH_TOKEN: ${{ github.token }}
-    - uses: sbt/setup-sbt@v1.5.16
+    - uses: sbt/setup-sbt@v1.6.1
     - if: matrix.os != 'windows-latest'
       run: sbt -v --server scalafmtSbtCheck "+ scalafmtCheckAll"
     - shell: bash
@@ -44,7 +44,7 @@ jobs:
         java-version: 25
         distribution: zulu
     - uses: actions/checkout@v7.0.1
-    - uses: sbt/setup-sbt@v1.5.16
+    - uses: sbt/setup-sbt@v1.6.1
     - run: sbt
            -v
            --server
