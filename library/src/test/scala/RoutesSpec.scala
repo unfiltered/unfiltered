@@ -35,8 +35,8 @@ trait RoutesSpec extends Specification with unfiltered.specs2.Hosted {
   }
 
   def assembly[A](req: HttpRequest[A], params: Map[String, String]) = {
-    val widgetId :: sprocketId :: Nil =
-      ("widget_id" :: "sprocket_id" :: Nil).map(params)
+    val widgetId = params("widget_id")
+    val sprocketId = params("sprocket_id")
     ResponseString(s"${widgetId}:${sprocketId}")
   }
 
